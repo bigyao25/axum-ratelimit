@@ -200,7 +200,7 @@ async fn backpressure_does_not_start_the_store_check() {
         metadata: None,
     });
     let service = RateLimitLayer::new(RateLimitConfig::default(), store.clone()).layer(NotReady);
-    let mut future = Box::pin(service.oneshot(common::request("127.0.0.1:1")));
+    let mut future = std::pin::pin!(service.oneshot(common::request("127.0.0.1:1")));
     assert!(futures_util::poll!(future.as_mut()).is_pending());
     assert_eq!(store.calls(), (0, 0));
 }
